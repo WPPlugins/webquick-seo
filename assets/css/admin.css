@@ -25,3 +25,19 @@
 .ultseo-inline-form label{display:inline-block;margin-right:8px}
 .ultseo-footer{color:#646970;margin-top:24px}
 .ultseo-check{display:inline-block;margin:2px 0}
+
+.ultseo-lead{font-size:14px;max-width:760px}
+.ultseo-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:16px 0}
+.ultseo-plan{display:flex;flex-direction:column;background:#fff;border:2px solid #dcdcde;border-radius:10px;padding:18px 20px}
+.ultseo-plan.is-featured{background:#0b1f3a;border-color:#00b8a0;color:#fff}
+.ultseo-plan h2{margin:4px 0;font-size:18px}
+.ultseo-plan.is-featured h2{color:#fff}
+.ultseo-plan-tag{min-height:22px;color:#00b8a0;font-weight:600;font-size:12px}
+.ultseo-plan-price{font-size:34px;font-weight:700;line-height:1.1}
+.ultseo-plan-note{margin:2px 0 8px;opacity:.75}
+.ultseo-plan ul{margin:8px 0 16px;padding:0;list-style:none;flex:1}
+.ultseo-plan li{padding:3px 0 3px 22px;position:relative}
+.ultseo-plan li:before{content:"\2713";position:absolute;left:0;color:#00b8a0;font-weight:700}
+.ultseo-plan .button{align-self:flex-start}
+.ultseo-gopro-link{color:#00836f;font-weight:600}
+.ultseo-coffee .dashicons{font-size:16px;width:16px;height:16px;vertical-align:text-bottom;color:#ff8fa3}

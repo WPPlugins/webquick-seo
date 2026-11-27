@@ -311,8 +311,10 @@ class ULTSEO_Schema {
 				$graph[] = $this->article_node( $post, $type, $url, $home );
 				$graph[] = $this->person_node( (int) $post->post_author, $home );
 			} elseif ( isset( self::types()[ $type ] ) ) {
+				// Saved as [ type => [ field => value ] ]; use the row for the chosen type.
 				$data = get_post_meta( $post->ID, '_ultseo_schema_data', true );
-				$node = $this->generic_node( $type, is_array( $data ) ? $data : array(), $post, $url );
+				$row  = ( is_array( $data ) && isset( $data[ $type ] ) && is_array( $data[ $type ] ) ) ? $data[ $type ] : array();
+				$node = $this->generic_node( $type, $row, $post, $url );
 				if ( $node ) {
 					$graph[] = $node;
 				}

@@ -3,9 +3,9 @@ Contributors: rankifysa
 Donate link: https://rankify.co.za/webquick-seo-plugin
 Tags: seo, schema, sitemap, redirects, local seo
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.4
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,17 @@ Screenshots will be added in a future release.
 
 == Changelog ==
 
+= 1.6.1 - 2026-11-27 =
+* Fixed: schema chosen per page (FAQ, How-To, Recipe, Video, Event and the other types) is now output on the page. The details you entered were saved but not printed.
+
+= 1.6.0 - 2026-11-26 =
+* New: Go Pro screen in the WebQuick SEO menu showing the planned Pro plans, and a Go Pro link on the Plugins page.
+* New: Documentation screen in the menu.
+* Changed: Dashboard is now first in the menu; Documentation and Go Pro are last.
+* Fixed: notices from other plugins no longer appear inside the WebQuick SEO header.
+* Fixed: the menu icon no longer flashes black before it turns white.
+* Compatibility: tested with WordPress 7.2.
+
 = 1.5.4 - 2026-11-23 =
 * Changed: the plugin is now called WebQuick SEO (slug webquick-seo) following the WordPress.org plugin review.
 * Security: request URIs are now sanitised before use in the redirect and IndexNow handlers.
@@ -181,6 +192,12 @@ Screenshots will be added in a future release.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.6.1 =
+Fixes per-page schema (FAQ, How-To, Recipe and others) not appearing on the page.
+
+= 1.6.0 =
+New Go Pro and Documentation screens; header and menu fixes; WordPress 7.2 compatible.
 
 = 1.5.4 =
 Plugin renamed to WebQuick SEO; security hardening.

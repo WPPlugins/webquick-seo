@@ -1,0 +1,10 @@
+.ultseo-el-count{margin:6px 0 0}
+.ultseo-el-bar{height:4px;background:rgba(128,128,128,.35);border-radius:2px;overflow:hidden}
+.ultseo-el-bar span{display:block;height:100%;width:0;background:#9da5ae;transition:width .15s}
+.ultseo-el-text{display:block;margin-top:4px;font-size:11px;font-weight:600;opacity:.85}
+.ultseo-el-count.good .ultseo-el-bar span{background:#46b450}
+.ultseo-el-count.good .ultseo-el-text{color:#46b450;opacity:1}
+.ultseo-el-count.short .ultseo-el-bar span{background:#e6a23c}
+.ultseo-el-count.short .ultseo-el-text{color:#e6a23c;opacity:1}
+.ultseo-el-count.over .ultseo-el-bar span{background:#f56c6c}
+.ultseo-el-count.over .ultseo-el-text{color:#f56c6c;opacity:1}
