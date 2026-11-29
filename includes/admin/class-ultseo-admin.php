@@ -231,6 +231,7 @@ class ULTSEO_Admin {
 				'features' => array(
 					__( 'Everything in Pro · 1 site', 'webquick-seo' ),
 					__( 'On up to 5 sites', 'webquick-seo' ),
+					__( 'Multi-site management', 'webquick-seo' ),
 					__( 'Priority email support', 'webquick-seo' ),
 				),
 				'button'   => __( 'See Pro · 5 sites', 'webquick-seo' ),
@@ -245,8 +246,7 @@ class ULTSEO_Admin {
 				'features' => array(
 					__( 'Everything in Pro · 5 sites', 'webquick-seo' ),
 					__( 'On up to 50 sites', 'webquick-seo' ),
-					__( 'Client site management', 'webquick-seo' ),
-					__( 'White-label reports', 'webquick-seo' ),
+					__( 'Multi-site management', 'webquick-seo' ),
 				),
 				'button'   => __( 'See Agency · 50 sites', 'webquick-seo' ),
 				'current'  => false,

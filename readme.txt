@@ -5,7 +5,7 @@ Tags: seo, schema, sitemap, redirects, local seo
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,6 +127,9 @@ Screenshots will be added in a future release.
 
 == Changelog ==
 
+= 1.7.1 - 2026-11-29 =
+* Go Pro screen: the 5-site and 50-site plans now list multi-site management. Removed a feature that is not available yet.
+
 = 1.7.0 - 2026-11-29 =
 * New: optional, opt-in prompt on first use to share anonymous technical information and to subscribe to news and offers. Both are off by default, can be changed or withdrawn at any time, and a "Help improve" link in the header stays until both are accepted. See External services.
 * New: translation-ready. The live content analysis in the editor is now translatable, and the English-only checks (transition words, passive voice, headline power words) are skipped on non-English sites. A languages folder and .pot template are included.
@@ -209,6 +212,9 @@ Screenshots will be added in a future release.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.7.1 =
+Small wording update on the Go Pro screen.
 
 = 1.7.0 =
 Adds an optional, off-by-default privacy prompt, translation support, an alphabetical menu and a neater settings tab bar.
