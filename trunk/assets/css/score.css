@@ -1,9 +1,0 @@
-.column-ultseo_score{width:64px;text-align:center}
-.ultseo-gauge-link{display:inline-block;line-height:0}
-.ultseo-gauge .bg{stroke:#dcdcde}
-.ultseo-gauge .fg{stroke:#a7aaad;transition:stroke-dasharray .3s}
-.ultseo-gauge text{font:700 10px/1 -apple-system,"Segoe UI",Roboto,sans-serif;fill:#1d2327}
-.ultseo-gauge.good .fg{stroke:#00a32a}
-.ultseo-gauge.ok .fg{stroke:#dba617}
-.ultseo-gauge.bad .fg{stroke:#d63638}
-.ultseo-gauge.noindex text{fill:#787c82}

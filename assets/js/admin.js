@@ -25,7 +25,7 @@
 	});
 
 	$(document).on('click', '.ultseo-delete', function (e) {
-		if (!window.confirm('Delete this redirect?')) {
+		if (!window.confirm(window.ULTSEO_ADMIN ? ULTSEO_ADMIN.confirmDelete : 'Delete this redirect?')) {
 			e.preventDefault();
 		}
 	});

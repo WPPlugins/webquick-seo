@@ -15,6 +15,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 class ULTSEO_Utils {
 
 	/**
+	 * Whether the editor language is English.
+	 *
+	 * The transition-word and passive-voice checks and the headline power words use English
+	 * word lists, so they are only run for English. Filter: ultseo_english_analysis.
+	 *
+	 * @return bool
+	 */
+	public static function is_english() {
+		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+		return (bool) apply_filters( 'ultseo_english_analysis', 0 === strpos( (string) $locale, 'en' ) );
+	}
+
+	/**
 	 * Strip tags/shortcodes and normalise whitespace.
 	 *
 	 * @param string $html HTML.

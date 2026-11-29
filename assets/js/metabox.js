@@ -4,6 +4,8 @@
 
 	var C = window.ULTSEO_MB || {};
 	var I = C.i18n || {};
+	var __ = (window.wp && wp.i18n) ? wp.i18n.__ : function (t) { return t; };
+	var sprintf = (window.wp && wp.i18n) ? wp.i18n.sprintf : function (t) { return t; };
 	var $box = $('.ultseo-mb');
 	if (!$box.length) { return; }
 
@@ -29,7 +31,7 @@
 	$box.on('click', '.ultseo-pick-image', function (e) {
 		e.preventDefault();
 		var $input = $(this).siblings('input');
-		var frame = wp.media({ title: I.select || 'Select image', multiple: false, library: { type: 'image' } });
+		var frame = wp.media({ title: I.select || __('Select image', 'webquick-seo'), multiple: false, library: { type: 'image' } });
 		frame.on('select', function () {
 			$input.val(frame.state().get('selection').first().toJSON().url);
 		});
@@ -140,62 +142,77 @@
 		} else {
 			var kw = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 			var inTitle = fill(title, st).toLowerCase().indexOf(key) !== -1;
-			check(seo, inTitle ? 'good' : 'bad', inTitle ? 'Keyphrase appears in the SEO title.' : 'Keyphrase is missing from the SEO title.');
+			check(seo, inTitle ? 'good' : 'bad', inTitle ? __('Keyphrase appears in the SEO title.', 'webquick-seo') : __('Keyphrase is missing from the SEO title.', 'webquick-seo'));
 			var inDesc = desc.toLowerCase().indexOf(key) !== -1;
-			check(seo, inDesc ? 'good' : 'bad', inDesc ? 'Keyphrase appears in the meta description.' : 'Keyphrase is missing from the meta description.');
+			check(seo, inDesc ? 'good' : 'bad', inDesc ? __('Keyphrase appears in the meta description.', 'webquick-seo') : __('Keyphrase is missing from the meta description.', 'webquick-seo'));
 			var inSlug = slug.replace(/-/g, ' ').indexOf(key.replace(/-/g, ' ')) !== -1;
-			check(seo, inSlug ? 'good' : 'ok', inSlug ? 'Keyphrase appears in the URL.' : 'Keyphrase is not in the URL.');
+			check(seo, inSlug ? 'good' : 'ok', inSlug ? __('Keyphrase appears in the URL.', 'webquick-seo') : __('Keyphrase is not in the URL.', 'webquick-seo'));
 			var first = lc.slice(0, Math.max(200, Math.floor(lc.length * 0.1)));
 			var inIntro = first.indexOf(key) !== -1;
-			check(seo, inIntro ? 'good' : 'bad', inIntro ? 'Keyphrase appears in the introduction.' : 'Keyphrase is missing from the introduction.');
+			check(seo, inIntro ? 'good' : 'bad', inIntro ? __('Keyphrase appears in the introduction.', 'webquick-seo') : __('Keyphrase is missing from the introduction.', 'webquick-seo'));
 			var n = (lc.match(new RegExp(kw, 'g')) || []).length;
 			var density = w.length ? (n * key.split(/\s+/).length / w.length) * 100 : 0;
-			check(seo, density >= 0.5 && density <= 3 ? 'good' : 'ok', 'Keyphrase used ' + n + ' time(s) (density ' + density.toFixed(1) + '%, aim for 0.5–3%).');
+			/* translators: 1: number of times, 2: density percentage */
+			check(seo, density >= 0.5 && density <= 3 ? 'good' : 'ok', sprintf(__('Keyphrase used %1$s time(s) (density %2$s%%, aim for 0.5–3%%).', 'webquick-seo'), n, density.toFixed(1)));
 			var heads = (st.content.match(/<h[2-4][^>]*>[\s\S]*?<\/h[2-4]>/gi) || []).join(' ').toLowerCase();
-			check(seo, heads.indexOf(key) !== -1 ? 'good' : 'ok', heads.indexOf(key) !== -1 ? 'Keyphrase appears in a subheading.' : 'Use the keyphrase in at least one subheading.');
+			check(seo, heads.indexOf(key) !== -1 ? 'good' : 'ok', heads.indexOf(key) !== -1 ? __('Keyphrase appears in a subheading.', 'webquick-seo') : __('Use the keyphrase in at least one subheading.', 'webquick-seo'));
 			var alts = (st.content.match(/<img[^>]*alt=["'][^"']*["']/gi) || []).join(' ').toLowerCase();
-			check(seo, alts.indexOf(key) !== -1 ? 'good' : 'ok', alts.indexOf(key) !== -1 ? 'Keyphrase appears in an image alt text.' : 'Add the keyphrase to an image alt text.');
+			check(seo, alts.indexOf(key) !== -1 ? 'good' : 'ok', alts.indexOf(key) !== -1 ? __('Keyphrase appears in an image alt text.', 'webquick-seo') : __('Add the keyphrase to an image alt text.', 'webquick-seo'));
 		}
-		check(seo, title.length >= 30 && title.length <= 60 ? 'good' : 'ok', 'SEO title length: ' + title.length + ' characters (aim for 30–60).');
-		check(seo, desc.length >= 70 && desc.length <= 160 ? 'good' : (desc.length ? 'ok' : 'bad'), desc.length ? 'Meta description length: ' + desc.length + ' characters (aim for 70–160).' : 'No meta description set.');
-		check(seo, w.length >= 300 ? 'good' : (w.length >= 150 ? 'ok' : 'bad'), 'Content length: ' + w.length + ' words (300+ recommended).');
+		/* translators: %d: number of characters */
+		check(seo, title.length >= 30 && title.length <= 60 ? 'good' : 'ok', sprintf(__('SEO title length: %d characters (aim for 30–60).', 'webquick-seo'), title.length));
+		/* translators: %d: number of characters */
+		check(seo, desc.length >= 70 && desc.length <= 160 ? 'good' : (desc.length ? 'ok' : 'bad'), desc.length ? sprintf(__('Meta description length: %d characters (aim for 70–160).', 'webquick-seo'), desc.length) : __('No meta description set.', 'webquick-seo'));
+		/* translators: %d: number of words */
+		check(seo, w.length >= 300 ? 'good' : (w.length >= 150 ? 'ok' : 'bad'), sprintf(__('Content length: %d words (300+ recommended).', 'webquick-seo'), w.length));
 		var links = st.content.match(/<a\s[^>]*href=["'][^"']+["']/gi) || [];
 		var internal = links.filter(function (l) { return /href=["'](\/|https?:\/\/[^"']*)/i.test(l) && (l.indexOf((C.home || '').replace(/\/$/, '')) !== -1 || /href=["']\//.test(l)); }).length;
-		check(seo, internal ? 'good' : 'ok', internal ? internal + ' internal link(s) found.' : 'Add at least one internal link.');
-		check(seo, links.length - internal > 0 ? 'good' : 'ok', links.length - internal > 0 ? 'Outbound link(s) found.' : 'Consider linking to a reputable external source.');
+		/* translators: %d: number of links */
+		check(seo, internal ? 'good' : 'ok', internal ? sprintf(__('%d internal link(s) found.', 'webquick-seo'), internal) : __('Add at least one internal link.', 'webquick-seo'));
+		check(seo, links.length - internal > 0 ? 'good' : 'ok', links.length - internal > 0 ? __('Outbound link(s) found.', 'webquick-seo') : __('Consider linking to a reputable external source.', 'webquick-seo'));
 		render($('.ultseo-checks.seo'), seo);
 
 		/* Readability checks */
 		var rd = [];
 		var sent = sentences(text);
 		var avg = sent.length ? w.length / sent.length : 0;
-		check(rd, avg && avg <= 20 ? 'good' : 'ok', 'Average sentence length: ' + avg.toFixed(1) + ' words (aim for 20 or fewer).');
+		/* translators: %s: average number of words per sentence */
+		check(rd, avg && avg <= 20 ? 'good' : 'ok', sprintf(__('Average sentence length: %s words (aim for 20 or fewer).', 'webquick-seo'), avg.toFixed(1)));
 		var long = sent.filter(function (s) { return words(s).length > 25; }).length;
 		var longPct = sent.length ? (long / sent.length) * 100 : 0;
-		check(rd, longPct <= 25 ? 'good' : 'ok', Math.round(longPct) + '% of sentences are longer than 25 words (keep under 25%).');
+		/* translators: %d: percentage of sentences */
+		check(rd, longPct <= 25 ? 'good' : 'ok', sprintf(__('%d%% of sentences are longer than 25 words (keep under 25%%).', 'webquick-seo'), Math.round(longPct)));
 		var paras = (st.content.match(/<p[\s>]/gi) || []).length || text.split(/\n{2,}/).length;
 		var perPara = paras ? w.length / paras : 0;
-		check(rd, perPara <= 150 ? 'good' : 'ok', 'Paragraphs average ' + Math.round(perPara) + ' words (under 150 is easier to read).');
-		var trans = (lc.match(/\b(however|therefore|moreover|because|for example|in addition|finally|first|second|meanwhile|as a result|also|but|so)\b/g) || []).length;
-		var transPct = sent.length ? Math.min(100, (trans / sent.length) * 100) : 0;
-		check(rd, transPct >= 20 ? 'good' : 'ok', 'Transition words in about ' + Math.round(transPct) + '% of sentences (aim for 20%+).');
+		/* translators: %d: average words per paragraph */
+		check(rd, perPara <= 150 ? 'good' : 'ok', sprintf(__('Paragraphs average %d words (under 150 is easier to read).', 'webquick-seo'), Math.round(perPara)));
+		/* The transition-word and passive-voice checks use English word lists, so they only run on English sites. */
+		if (C.english) {
+			var trans = (lc.match(/\b(however|therefore|moreover|because|for example|in addition|finally|first|second|meanwhile|as a result|also|but|so)\b/g) || []).length;
+			var transPct = sent.length ? Math.min(100, (trans / sent.length) * 100) : 0;
+			/* translators: %d: percentage of sentences */
+			check(rd, transPct >= 20 ? 'good' : 'ok', sprintf(__('Transition words in about %d%% of sentences (aim for 20%%+).', 'webquick-seo'), Math.round(transPct)));
+		}
 		var subs = (st.content.match(/<h[2-4]/gi) || []).length;
-		check(rd, w.length < 300 || subs ? 'good' : 'ok', w.length < 300 || subs ? 'Subheadings in use.' : 'Break long text up with subheadings.');
-		var passive = (lc.match(/\b(is|are|was|were|been|being|be)\s+\w+ed\b/g) || []).length;
-		var passPct = sent.length ? (passive / sent.length) * 100 : 0;
-		check(rd, passPct <= 10 ? 'good' : 'ok', 'Passive voice in about ' + Math.round(passPct) + '% of sentences (aim for 10% or less).');
+		check(rd, w.length < 300 || subs ? 'good' : 'ok', w.length < 300 || subs ? __('Subheadings in use.', 'webquick-seo') : __('Break long text up with subheadings.', 'webquick-seo'));
+		if (C.english) {
+			var passive = (lc.match(/\b(is|are|was|were|been|being|be)\s+\w+ed\b/g) || []).length;
+			var passPct = sent.length ? (passive / sent.length) * 100 : 0;
+			/* translators: %d: percentage of sentences */
+			check(rd, passPct <= 10 ? 'good' : 'ok', sprintf(__('Passive voice in about %d%% of sentences (aim for 10%% or less).', 'webquick-seo'), Math.round(passPct)));
+		}
 		render($('.ultseo-checks.read'), rd);
 
-		/* Headline score (simple heuristic, 0-100) */
+		/* Headline score (simple heuristic, 0-100). The power-word bonus is English only. */
 		var h = st.title || '';
 		var hw = words(h);
 		var score = 40;
 		if (hw.length >= 6 && hw.length <= 12) { score += 20; }
 		if (/\d/.test(h)) { score += 10; }
-		if (/\b(how|why|what|best|guide|tips|ways|ultimate|complete|easy|free|new)\b/i.test(h)) { score += 15; }
+		if (C.english && /\b(how|why|what|best|guide|tips|ways|ultimate|complete|easy|free|new)\b/i.test(h)) { score += 15; }
 		if (key && h.toLowerCase().indexOf(key) !== -1) { score += 15; }
 		score = Math.min(100, score);
-		$('.ultseo-headline').text((I.headline || 'Headline score') + ': ' + score + '/100');
+		$('.ultseo-headline').text((I.headline || __('Headline score', 'webquick-seo')) + ': ' + score + '/100');
 	}
 
 	var timer;
@@ -226,9 +243,9 @@
 					var $li = $('<li>');
 					$('<strong>').text(it.title).appendTo($li);
 					$('<small>').text(' (' + it.type + ') ').appendTo($li);
-					$('<button type="button" class="button button-small">').text(I.copy || 'Copy link').on('click', function () {
+					$('<button type="button" class="button button-small">').text(I.copy || __('Copy link', 'webquick-seo')).on('click', function () {
 						var btn = $(this);
-						var done = function () { btn.text(I.copied || 'Copied!'); };
+						var done = function () { btn.text(I.copied || __('Copied!', 'webquick-seo')); };
 						if (navigator.clipboard) { navigator.clipboard.writeText(it.url).then(done); } else { window.prompt('', it.url); }
 					}).appendTo($li);
 					$ul.append($li);

@@ -5,7 +5,7 @@ Tags: seo, schema, sitemap, redirects, local seo
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,7 +99,15 @@ Tick **Delete all plugin data** under WebQuick SEO > Settings > Advanced, then d
 
 == External services ==
 
-This plugin does not contact any external service by default.
+Nothing is sent anywhere unless a site administrator turns it on. The first time you open WebQuick SEO you are asked two optional questions, both off unless you tick them. You can change or withdraw either choice at any time on the WebQuick SEO dashboard (Privacy choices).
+
+= Anonymous technical information (optional, off by default) =
+If you tick **Share anonymous technical information**, the plugin sends a report to Rankify Pty Ltd (`https://rankify.co.za/wp-json/webquick-insights/v1/collect`) when you agree, after each plugin update, and about once a week. It contains: your site address, a random site ID, the plugin version, whether the Pro add-on is licensed and its version, the WordPress, PHP and database versions, the site language, the theme name and version, whether the site is a multisite, which plugin modules are switched on, and whether Elementor, WooCommerce or another SEO plugin is active (with their versions or names). The exact data is shown on the screen before you agree. It never includes your content, your visitors' data, user accounts, passwords or licence keys. We use it to count which sites use the plugin and to find and fix bugs. If you untick the box (or delete the plugin), the plugin asks the server to delete what it holds for your site.
+
+= News, tips and special offers (optional, off by default) =
+If you tick **Send me news, tips and special offers**, the email address you type in the box (pre-filled with your own admin email, which you can change), your site address and your site language are sent to the same address. Rankify Pty Ltd uses them to email you about WebQuick SEO and other WebQuick plugins. Every email has an unsubscribe link, and unticking the box also removes you.
+
+Both are handled under the Rankify Privacy Policy: https://rankify.co.za/privacy-policy/ . To have your data deleted, untick the options or email seo@rankify.co.za.
 
 = IndexNow (optional) =
 If you enable **IndexNow** under WebQuick SEO > Settings > Features, the plugin sends the URL of a post, along with your site's hostname and a randomly generated key, to `https://api.indexnow.org/indexnow` each time that post is published or updated. This tells participating search engines the page has changed. No personal data is sent. Terms and privacy: https://www.indexnow.org/
@@ -109,6 +117,8 @@ The [ultseo_location] shortcode shows a "Get directions" link to Google Maps. No
 
 == Privacy ==
 
+The plugin does not collect information about your visitors. The only information that can leave your site is the opt-in information described under External services.
+
 The 404 monitor stores the missing URL, the referring URL and a hit count. It does not store IP addresses, user agents or user identifiers. Entries are deleted automatically after the retention period you set (30 days by default).
 
 == Screenshots ==
@@ -116,6 +126,13 @@ The 404 monitor stores the missing URL, the referring URL and a hit count. It do
 Screenshots will be added in a future release.
 
 == Changelog ==
+
+= 1.7.0 - 2026-11-29 =
+* New: optional, opt-in prompt on first use to share anonymous technical information and to subscribe to news and offers. Both are off by default, can be changed or withdrawn at any time, and a "Help improve" link in the header stays until both are accepted. See External services.
+* New: translation-ready. The live content analysis in the editor is now translatable, and the English-only checks (transition words, passive voice, headline power words) are skipped on non-English sites. A languages folder and .pot template are included.
+* Changed: the sidebar is now Dashboard first, then every other item in alphabetical order (including the Pro add-on's items).
+* Changed: neater settings tabs, in one tidy row that wraps cleanly on narrow screens.
+* Changed: removed the "same price every year" claim from the Go Pro screen.
 
 = 1.6.1 - 2026-11-27 =
 * Fixed: schema chosen per page (FAQ, How-To, Recipe, Video, Event and the other types) is now output on the page. The details you entered were saved but not printed.
@@ -192,6 +209,9 @@ Screenshots will be added in a future release.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+Adds an optional, off-by-default privacy prompt, translation support, an alphabetical menu and a neater settings tab bar.
 
 = 1.6.1 =
 Fixes per-page schema (FAQ, How-To, Recipe and others) not appearing on the page.

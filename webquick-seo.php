@@ -3,7 +3,7 @@
  * Plugin Name:       WebQuick SEO by Rankify
  * Plugin URI:        https://rankify.co.za/webquick-seo-plugin
  * Description:       The complete SEO toolkit for WordPress: titles & meta, social, schema, XML/news/video sitemaps, redirects, 404 monitor, local SEO, WooCommerce SEO, image SEO, breadcrumbs, link suggestions and more.
- * Version:           1.6.1
+ * Version:           1.7.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Rankify Pty Ltd
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * "Stable tag" in readme.txt -- bin/build.sh checks this for you).
  * ULTSEO_DB_VERSION only changes when the database/schema needs a migration.
  */
-define( 'ULTSEO_VERSION', '1.6.1' );
+define( 'ULTSEO_VERSION', '1.7.0' );
 define( 'ULTSEO_DB_VERSION', '1.0.0' );
 define( 'ULTSEO_MIN_PHP', '7.4' );
 define( 'ULTSEO_MIN_WP', '6.2' );
@@ -37,6 +37,11 @@ define( 'ULTSEO_BASENAME', plugin_basename( __FILE__ ) );
 // Public links shown in the plugin header. Change here only.
 define( 'ULTSEO_PRO_URL', 'https://rankify.co.za/webquick-seo-plugin' );
 define( 'ULTSEO_DONATE_URL', 'https://rankify.co.za/webquick-seo-plugin' );
+// Optional, opt-in information sharing (see includes/class-ultseo-insights.php). Override in wp-config.php if needed.
+if ( ! defined( 'ULTSEO_INSIGHTS_URL' ) ) {
+	define( 'ULTSEO_INSIGHTS_URL', 'https://rankify.co.za/wp-json/webquick-insights/v1/collect' );
+}
+define( 'ULTSEO_PRIVACY_URL', 'https://rankify.co.za/privacy-policy/' );
 define( 'ULTSEO_DOCS_URL', 'https://rankify.co.za/webquick-seo-documentation-free-versions' );
 
 if ( version_compare( PHP_VERSION, ULTSEO_MIN_PHP, '<' ) ) {

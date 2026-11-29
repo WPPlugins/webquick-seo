@@ -12,6 +12,28 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// Privacy choices are always cleaned up, whatever the "Delete all plugin data" setting is.
+// If the site had shared information or subscribed, ask the server to delete it.
+$ultseo_consent = get_option( 'ultseo_consent', array() );
+if ( is_array( $ultseo_consent ) && ( ! empty( $ultseo_consent['usage'] ) || ! empty( $ultseo_consent['news'] ) ) && ! empty( $ultseo_consent['site_id'] ) ) {
+	wp_remote_post(
+		defined( 'ULTSEO_INSIGHTS_URL' ) ? ULTSEO_INSIGHTS_URL : 'https://rankify.co.za/wp-json/webquick-insights/v1/collect',
+		array(
+			'timeout' => 5,
+			'headers' => array( 'Content-Type' => 'application/json' ),
+			'body'    => wp_json_encode(
+				array(
+					'action'   => 'forget',
+					'site_id'  => (string) $ultseo_consent['site_id'],
+					'site_url' => home_url(),
+				)
+			),
+		)
+	);
+}
+delete_option( 'ultseo_consent' );
+wp_clear_scheduled_hook( 'ultseo_insights_weekly' );
+
 $ultseo_settings = get_option( 'ultseo_settings', array() );
 if ( ! is_array( $ultseo_settings ) || empty( $ultseo_settings['uninstall_delete'] ) || '1' !== (string) $ultseo_settings['uninstall_delete'] ) {
 	return;

@@ -64,7 +64,8 @@ class ULTSEO_Metabox {
 		}
 		wp_enqueue_media();
 		wp_enqueue_style( 'ultseo-metabox', ULTSEO_URL . 'assets/css/metabox.css', array(), ULTSEO_VERSION );
-		wp_enqueue_script( 'ultseo-metabox', ULTSEO_URL . 'assets/js/metabox.js', array( 'jquery', 'wp-api-fetch' ), ULTSEO_VERSION, true );
+		wp_enqueue_script( 'ultseo-metabox', ULTSEO_URL . 'assets/js/metabox.js', array( 'jquery', 'wp-api-fetch', 'wp-i18n' ), ULTSEO_VERSION, true );
+		wp_set_script_translations( 'ultseo-metabox', 'webquick-seo', ULTSEO_PATH . 'languages' );
 		$sep = ULTSEO_Utils::separator();
 		wp_localize_script(
 			'ultseo-metabox',
@@ -77,6 +78,7 @@ class ULTSEO_Metabox {
 				'titleTpl'  => ULTSEO_Options::get( 'pt_title_' . $screen->post_type ),
 				'descTpl'   => ULTSEO_Options::get( 'pt_desc_' . $screen->post_type ),
 				'home'      => home_url( '/' ),
+				'english'   => ULTSEO_Utils::is_english(),
 				'linkAssistant' => ULTSEO_Options::on( 'mod_linkassistant' ),
 				'i18n'      => array(
 					'good'      => __( 'Good', 'webquick-seo' ),

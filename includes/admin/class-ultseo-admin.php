@@ -19,7 +19,7 @@ class ULTSEO_Admin {
 	 */
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
-		add_action( 'admin_menu', array( $this, 'order_menu' ), 999 );
+		add_action( 'admin_menu', array( $this, 'order_menu' ), 9999 );
 		add_action( 'admin_init', array( 'ULTSEO_Settings', 'register' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_filter( 'plugin_action_links_' . ULTSEO_BASENAME, array( $this, 'action_links' ) );
@@ -54,28 +54,32 @@ class ULTSEO_Admin {
 	}
 
 	/**
-	 * Put the submenu in a fixed order: Dashboard first, Documentation and Go Pro last.
-	 * Other items (for example the Locations post type) are registered by WordPress earlier
-	 * than our own pages, which would otherwise push Dashboard down the list.
+	 * Order the submenu: Dashboard first, then every other item A to Z.
+	 *
+	 * This runs late so it also covers items added by other code, such as the Locations
+	 * post type (registered by WordPress earlier than our own pages) and the Pro add-on.
 	 */
 	public function order_menu() {
 		global $submenu;
 		if ( empty( $submenu['ultseo'] ) || ! is_array( $submenu['ultseo'] ) ) {
 			return;
 		}
-		$want   = array( 'ultseo', 'ultseo-settings', 'ultseo-redirects', 'edit.php?post_type=ultseo_location', 'ultseo-tools', 'ultseo-docs', 'ultseo-go-pro' );
-		$sorted = array();
-		$rest   = array();
+		$first = array();
+		$rest  = array();
 		foreach ( $submenu['ultseo'] as $item ) {
-			$pos = array_search( $item[2], $want, true );
-			if ( false === $pos ) {
-				$rest[] = $item;
+			if ( 'ultseo' === $item[2] ) {
+				$first[] = $item;
 			} else {
-				$sorted[ $pos ] = $item;
+				$rest[] = $item;
 			}
 		}
-		ksort( $sorted );
-		$submenu['ultseo'] = array_values( array_merge( $sorted, $rest ) ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Reordering our own submenu.
+		usort(
+			$rest,
+			static function ( $a, $b ) {
+				return strnatcasecmp( wp_strip_all_tags( (string) $a[0] ), wp_strip_all_tags( (string) $b[0] ) );
+			}
+		);
+		$submenu['ultseo'] = array_merge( $first, $rest ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Reordering our own submenu.
 	}
 
 	/**
@@ -100,6 +104,7 @@ class ULTSEO_Admin {
 			array(
 				'selectImage' => __( 'Select image', 'webquick-seo' ),
 				'useImage'    => __( 'Use this image', 'webquick-seo' ),
+				'confirmDelete' => __( 'Delete this redirect?', 'webquick-seo' ),
 			)
 		);
 	}
@@ -163,6 +168,7 @@ class ULTSEO_Admin {
 		echo '<div><h1>' . esc_html( $title ) . '</h1></div>';
 		echo '<span class="ultseo-version">v' . esc_html( ULTSEO_VERSION ) . '</span>';
 		echo '<span class="ultseo-header-links">';
+		echo wp_kses_post( ULTSEO_Insights::header_link() );
 		echo '<a class="ultseo-docs" href="' . esc_url( ULTSEO_DOCS_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Documentation', 'webquick-seo' ) . '</a>';
 		echo '<a class="ultseo-coffee" href="' . esc_url( ULTSEO_DONATE_URL ) . '" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-heart" aria-hidden="true"></span> ' . esc_html__( 'Buy me a coffee', 'webquick-seo' ) . '</a>';
 		// A single, static link. Hidden automatically once a Pro add-on is active. No notices, banners or pop-ups.
@@ -174,6 +180,7 @@ class ULTSEO_Admin {
 		// below our branded header instead of inside it.
 		echo '<hr class="wp-header-end" />';
 		settings_errors();
+		ULTSEO_Insights::maybe_render();
 	}
 
 	/**
@@ -225,7 +232,6 @@ class ULTSEO_Admin {
 					__( 'Everything in Pro · 1 site', 'webquick-seo' ),
 					__( 'On up to 5 sites', 'webquick-seo' ),
 					__( 'Priority email support', 'webquick-seo' ),
-					__( 'Same price every year', 'webquick-seo' ),
 				),
 				'button'   => __( 'See Pro · 5 sites', 'webquick-seo' ),
 				'current'  => false,
@@ -241,7 +247,6 @@ class ULTSEO_Admin {
 					__( 'On up to 50 sites', 'webquick-seo' ),
 					__( 'Client site management', 'webquick-seo' ),
 					__( 'White-label reports', 'webquick-seo' ),
-					__( 'Same price every year', 'webquick-seo' ),
 				),
 				'button'   => __( 'See Agency · 50 sites', 'webquick-seo' ),
 				'current'  => false,
@@ -279,7 +284,7 @@ class ULTSEO_Admin {
 			echo '</div>';
 		}
 		echo '</div>';
-		echo '<p class="ultseo-footer">' . esc_html__( 'Prices are in USD per year and stay the same when you renew. Pro is a separate add-on and never removes anything from the free plugin.', 'webquick-seo' ) . '</p></div>';
+		echo '<p class="ultseo-footer">' . esc_html__( 'Prices are in USD per year. Pro is a separate add-on and never removes anything from the free plugin.', 'webquick-seo' ) . '</p></div>';
 	}
 
 	/**
@@ -346,6 +351,8 @@ class ULTSEO_Admin {
 		}
 		echo '</ul></div></div>';
 
+		ULTSEO_Insights::status_card();
+
 		$changes = ULTSEO_Plugin_Info::recent_changes( 3 );
 		if ( '' !== $changes ) {
 			echo '<div class="ultseo-card"><h2>' . esc_html__( 'What’s new', 'webquick-seo' ) . '</h2>' . wp_kses_post( $changes ) . '</div>';
@@ -390,12 +397,13 @@ class ULTSEO_Admin {
 
 		echo '<div class="wrap ultseo-wrap">';
 		self::header( __( 'Settings', 'webquick-seo' ) );
-		echo '<nav class="nav-tab-wrapper ultseo-tabs">';
+		echo '<nav class="ultseo-tabs" aria-label="' . esc_attr__( 'Settings sections', 'webquick-seo' ) . '">';
 		foreach ( $tabs as $slug => $label ) {
 			printf(
-				'<a href="%s" class="nav-tab%s">%s</a>',
+				'<a href="%s" class="ultseo-tab%s"%s>%s</a>',
 				esc_url( admin_url( 'admin.php?page=ultseo-settings&tab=' . $slug ) ),
-				$slug === $tab ? ' nav-tab-active' : '',
+				$slug === $tab ? ' is-active' : '',
+				$slug === $tab ? ' aria-current="page"' : '',
 				esc_html( $label )
 			);
 		}

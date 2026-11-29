@@ -28,6 +28,8 @@ class ULTSEO_Plugin {
 		add_action( 'update_option_' . ULTSEO_Options::KEY, array( __CLASS__, 'flag_flush' ) );
 		add_action( 'ultseo_daily', array( 'ULTSEO_Redirects', 'purge_log' ) );
 
+		add_filter( 'cron_schedules', array( 'ULTSEO_Insights', 'schedules' ) ); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected -- Weekly schedule for the opt-in report.
+		new ULTSEO_Insights();
 		new ULTSEO_Titles();
 		new ULTSEO_Meta_Fields();
 		new ULTSEO_Rest();

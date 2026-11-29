@@ -222,9 +222,9 @@ class ULTSEO_Admin_Redirects {
 			echo '<div class="notice notice-' . esc_attr( $msg[0] ) . ' is-dismissible"><p>' . esc_html( $msg[1] ) . '</p></div>';
 		}
 
-		echo '<nav class="nav-tab-wrapper ultseo-tabs">';
+		echo '<nav class="ultseo-tabs" aria-label="' . esc_attr__( 'Redirect sections', 'webquick-seo' ) . '">';
 		foreach ( array( 'redirects' => __( 'Redirects', 'webquick-seo' ), '404' => __( '404 Monitor', 'webquick-seo' ) ) as $slug => $label ) {
-			printf( '<a href="%s" class="nav-tab%s">%s</a>', esc_url( admin_url( 'admin.php?page=ultseo-redirects&tab=' . $slug ) ), $slug === $tab ? ' nav-tab-active' : '', esc_html( $label ) );
+			printf( '<a href="%s" class="ultseo-tab%s"%s>%s</a>', esc_url( admin_url( 'admin.php?page=ultseo-redirects&tab=' . $slug ) ), $slug === $tab ? ' is-active' : '', $slug === $tab ? ' aria-current="page"' : '', esc_html( $label ) );
 		}
 		echo '</nav>';
 
