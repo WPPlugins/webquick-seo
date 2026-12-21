@@ -5,7 +5,7 @@ Tags: seo, schema, sitemap, redirects, local seo
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.1
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,6 +127,10 @@ Screenshots will be added in a future release.
 
 == Changelog ==
 
+= 1.8.0 - 2026-12-21 =
+* New look: a branded header with version badge, pill-style tabs, rounded panes, dashboard stat cards and a setup progress bar. Same features, easier to scan.
+* Go Pro screen: updated wording.
+
 = 1.7.1 - 2026-11-29 =
 * Go Pro screen: the 5-site and 50-site plans now list multi-site management. Removed a feature that is not available yet.
 
@@ -212,6 +216,9 @@ Screenshots will be added in a future release.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+Visual refresh of the admin screens. No settings change.
 
 = 1.7.1 =
 Small wording update on the Go Pro screen.

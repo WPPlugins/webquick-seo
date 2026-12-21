@@ -466,7 +466,7 @@ msgid "See Agency · 50 sites"
 msgstr ""
 
 #: includes/admin/class-ultseo-admin.php:266
-msgid "WebQuick SEO stays fully featured and free. Pro is an optional add-on for people who want more reporting, bulk tools and support. Pro is in development: the plans below show what is planned."
+msgid "WebQuick SEO stays fully featured and free. Pro is an optional add-on for people who want more reporting, bulk tools and support. Pick the plan that fits how many sites you run."
 msgstr ""
 
 #: includes/admin/class-ultseo-admin.php:280

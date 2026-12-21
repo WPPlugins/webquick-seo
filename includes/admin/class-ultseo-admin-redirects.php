@@ -228,12 +228,13 @@ class ULTSEO_Admin_Redirects {
 		}
 		echo '</nav>';
 
+		echo '<div class="ultseo-pane">';
 		if ( '404' === $tab ) {
 			$this->render_404();
 		} else {
 			$this->render_redirects();
 		}
-		echo '</div>';
+		echo '</div></div>';
 	}
 
 	/**

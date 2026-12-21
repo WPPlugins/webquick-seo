@@ -162,11 +162,10 @@ class ULTSEO_Admin {
 	 * @param string $title Page title.
 	 */
 	public static function header( $title ) {
-		$logo_custom = ULTSEO_PATH . 'assets/images/rankify-logo.png';
-		$logo        = file_exists( $logo_custom ) ? 'assets/images/rankify-logo.png' : 'assets/images/webquick-seo-logo.png';
-		echo '<div class="ultseo-header"><img class="ultseo-logo" src="' . esc_url( ULTSEO_URL . $logo ) . '" alt="' . esc_attr__( 'WebQuick SEO by Rankify', 'webquick-seo' ) . '" height="40" />';
-		echo '<div><h1>' . esc_html( $title ) . '</h1></div>';
-		echo '<span class="ultseo-version">v' . esc_html( ULTSEO_VERSION ) . '</span>';
+		echo '<div class="ultseo-header"><img class="ultseo-brand-icon" src="' . esc_url( ULTSEO_URL . 'assets/images/icon.svg' ) . '" alt="" width="50" height="50" />';
+		echo '<div class="ultseo-brand-text"><span class="ultseo-brand-line"><span class="ultseo-brand-name">' . esc_html__( 'WebQuick SEO', 'webquick-seo' ) . '</span>';
+		echo '<span class="ultseo-version">v' . esc_html( ULTSEO_VERSION ) . '</span></span>';
+		echo '<span class="ultseo-brand-tag">' . esc_html__( 'by Rankify · SEO that stays out of your way', 'webquick-seo' ) . '</span></div>';
 		echo '<span class="ultseo-header-links">';
 		echo wp_kses_post( ULTSEO_Insights::header_link() );
 		echo '<a class="ultseo-docs" href="' . esc_url( ULTSEO_DOCS_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Documentation', 'webquick-seo' ) . '</a>';
@@ -176,6 +175,7 @@ class ULTSEO_Admin {
 			echo '<a class="ultseo-gopro" href="' . esc_url( admin_url( 'admin.php?page=ultseo-go-pro' ) ) . '">' . esc_html__( 'Go Pro', 'webquick-seo' ) . ' &rarr;</a>';
 		}
 		echo '</span></div>';
+		echo '<h1 class="ultseo-title">' . esc_html( $title ) . '</h1>';
 		// WordPress moves other plugins' notices to just after this marker, so they appear
 		// below our branded header instead of inside it.
 		echo '<hr class="wp-header-end" />';
@@ -263,7 +263,7 @@ class ULTSEO_Admin {
 		}
 		echo '<div class="wrap ultseo-wrap">';
 		self::header( __( 'Go Pro', 'webquick-seo' ) );
-		echo '<p class="ultseo-lead">' . esc_html__( 'WebQuick SEO stays fully featured and free. Pro is an optional add-on for people who want more reporting, bulk tools and support. Pro is in development: the plans below show what is planned.', 'webquick-seo' ) . '</p>';
+		echo '<p class="ultseo-lead">' . esc_html__( 'WebQuick SEO stays fully featured and free. Pro is an optional add-on for people who want more reporting, bulk tools and support. Pick the plan that fits how many sites you run.', 'webquick-seo' ) . '</p>';
 		echo '<div class="ultseo-plans">';
 		foreach ( $this->plans() as $plan ) {
 			echo '<div class="ultseo-plan' . ( '' !== $plan['tag'] ? ' is-featured' : '' ) . '">';
@@ -331,7 +331,30 @@ class ULTSEO_Admin {
 			array( '' !== trim( (string) ULTSEO_Options::get( 'verify_google' ) ), __( 'Google Search Console verification added', 'webquick-seo' ), admin_url( 'admin.php?page=ultseo-settings&tab=general' ) ),
 			array( '' !== trim( (string) ULTSEO_Options::get( 'og_default_image' ) ), __( 'Default social share image is set', 'webquick-seo' ), admin_url( 'admin.php?page=ultseo-settings&tab=social' ) ),
 		);
-		echo '<div class="ultseo-grid"><div class="ultseo-card"><h2>' . esc_html__( 'Setup checklist', 'webquick-seo' ) . '</h2><ul class="ultseo-checks">';
+		$done  = count( array_filter( wp_list_pluck( $checks, 0 ) ) );
+		$total = count( $checks );
+		$feat  = ULTSEO_Settings::tab_fields( 'features' );
+		$on    = 0;
+		foreach ( array_keys( $feat ) as $fk ) {
+			if ( ULTSEO_Options::on( $fk ) ) {
+				++$on;
+			}
+		}
+		$counts = wp_count_posts( 'post' );
+		$pcount = wp_count_posts( 'page' );
+		$pub    = (int) ( $counts->publish ?? 0 ) + (int) ( $pcount->publish ?? 0 );
+		$stats  = array(
+			array( $done . ' / ' . $total, __( 'Setup steps done', 'webquick-seo' ) ),
+			array( (string) $pub, __( 'Published pages and posts', 'webquick-seo' ) ),
+			array( $on . ' / ' . count( $feat ), __( 'Features switched on', 'webquick-seo' ) ),
+			array( apply_filters( 'ultseo_is_pro', false ) ? __( 'Pro', 'webquick-seo' ) : __( 'Free', 'webquick-seo' ), __( 'Your plan', 'webquick-seo' ) ),
+		);
+		echo '<div class="ultseo-stats">';
+		foreach ( $stats as $st ) {
+			echo '<div class="ultseo-stat"><span class="ultseo-stat-num">' . esc_html( $st[0] ) . '</span><span class="ultseo-stat-label">' . esc_html( $st[1] ) . '</span></div>';
+		}
+		echo '</div>';
+		echo '<div class="ultseo-grid"><div class="ultseo-card"><h2>' . esc_html__( 'Setup checklist', 'webquick-seo' ) . '</h2><div class="ultseo-progress" role="progressbar" aria-valuemin="0" aria-valuemax="' . (int) $total . '" aria-valuenow="' . (int) $done . '"><span style="width:' . (int) round( $done / max( 1, $total ) * 100 ) . '%"></span></div><ul class="ultseo-checks">';
 		foreach ( $checks as $c ) {
 			echo '<li class="' . ( $c[0] ? 'ok' : 'todo' ) . '"><span aria-hidden="true">' . ( $c[0] ? '✔' : '○' ) . '</span> <a href="' . esc_url( $c[2] ) . '">' . esc_html( $c[1] ) . '</a></li>';
 		}
@@ -412,6 +435,7 @@ class ULTSEO_Admin {
 		echo '<form method="post" action="options.php">';
 		settings_fields( ULTSEO_Settings::GROUP );
 		echo '<input type="hidden" name="' . esc_attr( ULTSEO_Options::KEY ) . '[_tab]" value="' . esc_attr( $tab ) . '" />';
+		echo '<div class="ultseo-pane">';
 
 		foreach ( ULTSEO_Settings::sections( $tab ) as $section ) {
 			echo '<h2 class="ultseo-section-title">' . esc_html( $section['title'] ) . '</h2>';
@@ -430,7 +454,7 @@ class ULTSEO_Admin {
 			echo '</tbody></table>';
 		}
 		submit_button();
-		echo '</form></div>';
+		echo '</div></form></div>';
 	}
 
 	/**
@@ -494,7 +518,8 @@ class ULTSEO_Admin {
 		}
 		echo '<div class="wrap ultseo-wrap">';
 		self::header( __( 'Tools', 'webquick-seo' ) );
+		echo '<div class="ultseo-pane">';
 		ULTSEO_Importer::render();
-		echo '</div>';
+		echo '</div></div>';
 	}
 }
