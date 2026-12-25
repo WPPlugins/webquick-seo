@@ -5,7 +5,7 @@ Tags: seo, schema, sitemap, redirects, local seo
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.1
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,18 @@ Complete, free SEO toolkit: titles and meta, schema, XML/news/video sitemaps, re
 * Import from Yoast SEO, Rank Math, All in One SEO and SEOPress; export and import settings
 * Feature manager to switch off any module you do not need
 
+= Go PRO =
+Everything above is free and stays free. **WebQuick SEO Pro** is an optional paid add-on for people who manage many pages or many sites. It installs next to this plugin and adds:
+
+* **Bulk Editor** - edit SEO titles and meta descriptions for many pages at once, with live character counters, filters for pages missing a title or description, and search
+* **SEO Report** - a site-wide view of your SEO scores, the most common gaps, the 20 pages to improve first, one-click scoring of every page and a CSV download
+* **Schema suggestions** - reads a page and suggests FAQ, How-To, Recipe or Video schema with the fields already filled in. Nothing changes until you click Apply
+* **Multi-site management** (5-site and 50-site plans) - activate once on a hub site, connect your other sites with a one-time code and see all of them at a glance
+
+Pro is available for 1 site, 5 sites or 50 sites (Agency), on a monthly, yearly or lifetime plan. Lifetime plans include 1 year of support. Pro comes with a 7-day refund window. See plans and pricing at [rankify.co.za/webquick-seo-pro-plugin](https://rankify.co.za/webquick-seo-pro-plugin/).
+
+There is also a free **WebQuick SEO AI** add-on for AI-readiness checks and alt text. Find out more in the documentation: [rankify.co.za/webquick-seo-plugin-documentation](https://rankify.co.za/webquick-seo-plugin-documentation/).
+
 WebQuick SEO is an independent product of Rankify Pty Ltd. It is not affiliated with, endorsed by or sponsored by the authors of any plugin it can import data from. Those names are used only to describe import compatibility.
 
 == Installation ==
@@ -83,7 +95,10 @@ WebQuick SEO is an independent product of Rankify Pty Ltd. It is not affiliated 
 == Frequently Asked Questions ==
 
 = Is anything locked behind a paid version? =
-No. Every feature listed here is included in this plugin.
+No. Every feature listed under Description, up to the "Go PRO" section, is included free in this plugin, with no trial and no licence key. The optional Pro add-on adds extra tools such as the Bulk Editor, SEO Report, schema suggestions and multi-site management. The free plugin never removes or limits a feature to push you towards it.
+
+= What does WebQuick SEO Pro add? =
+A Bulk Editor, a site-wide SEO Report, automated schema suggestions and, on the 5-site and 50-site plans, multi-site management. See the "Go PRO" section above or visit [rankify.co.za/webquick-seo-pro-plugin](https://rankify.co.za/webquick-seo-pro-plugin/).
 
 = Will it conflict with my current SEO plugin? =
 Run only one SEO plugin at a time. Import your data from **WebQuick SEO > Tools**, then deactivate the old plugin.
@@ -133,6 +148,9 @@ The 404 monitor stores the missing URL, the referring URL and a hit count. It do
 8. Import tools for Yoast SEO, Rank Math, All in One SEO and SEOPress.
 
 == Changelog ==
+
+= 1.8.2 - 2026-12-25 =
+* Documentation links now point to the new documentation page. Screenshots added.
 
 = 1.8.1 - 2026-12-21 =
 * Author name updated to Rankify SA. New plugin icon and banners.
@@ -226,6 +244,9 @@ The 404 monitor stores the missing URL, the referring URL and a hit count. It do
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.8.2 =
+Documentation link update.
 
 = 1.8.1 =
 Branding update only.
