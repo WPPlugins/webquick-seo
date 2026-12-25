@@ -122,7 +122,7 @@ class ULTSEO_Plugin_Info {
 			'name'              => 'WebQuick SEO by Rankify',
 			'slug'              => self::SLUG,
 			'version'           => ULTSEO_VERSION,
-			'author'            => '<a href="https://rankify.co.za/webquick-seo-plugin">Rankify Pty Ltd</a>',
+			'author'            => '<a href="https://rankify.co.za/webquick-seo-plugin">Rankify SA</a>',
 			'author_profile'    => 'https://rankify.co.za/webquick-seo-plugin',
 			'homepage'          => 'https://rankify.co.za/webquick-seo-plugin',
 			'requires'          => $readme['headers']['Requires at least'] ?? ULTSEO_MIN_WP,

@@ -3,10 +3,10 @@
  * Plugin Name:       WebQuick SEO by Rankify
  * Plugin URI:        https://rankify.co.za/webquick-seo-plugin
  * Description:       The complete SEO toolkit for WordPress: titles & meta, social, schema, XML/news/video sitemaps, redirects, 404 monitor, local SEO, WooCommerce SEO, image SEO, breadcrumbs, link suggestions and more.
- * Version:           1.8.0
+ * Version:           1.8.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
- * Author:            Rankify Pty Ltd
+ * Author:            Rankify SA
  * Author URI:        https://rankify.co.za/
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * "Stable tag" in readme.txt -- bin/build.sh checks this for you).
  * ULTSEO_DB_VERSION only changes when the database/schema needs a migration.
  */
-define( 'ULTSEO_VERSION', '1.8.0' );
+define( 'ULTSEO_VERSION', '1.8.1' );
 define( 'ULTSEO_DB_VERSION', '1.0.0' );
 define( 'ULTSEO_MIN_PHP', '7.4' );
 define( 'ULTSEO_MIN_WP', '6.2' );

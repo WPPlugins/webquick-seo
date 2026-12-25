@@ -32,7 +32,7 @@ msgstr ""
 
 #. Author of the plugin
 #: webquick-seo.php
-msgid "Rankify Pty Ltd"
+msgid "Rankify SA"
 msgstr ""
 
 #. Author URI of the plugin

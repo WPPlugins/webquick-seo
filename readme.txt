@@ -5,7 +5,7 @@ Tags: seo, schema, sitemap, redirects, local seo
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Complete, free SEO toolkit: titles and meta, schema, XML/news/video sitemaps, re
 
 == Description ==
 
-**WebQuick SEO** by [Rankify Pty Ltd](https://rankify.co.za/webquick-seo-plugin) puts the tools of a premium SEO suite in one plugin, with nothing locked behind a licence key, trial or upgrade.
+**WebQuick SEO** by [Rankify SA](https://rankify.co.za/webquick-seo-plugin) puts the tools of a premium SEO suite in one plugin, with nothing locked behind a licence key, trial or upgrade.
 
 = Search appearance =
 * Title and meta description templates for every post type, taxonomy, author, date, search and 404 page
@@ -123,9 +123,19 @@ The 404 monitor stores the missing URL, the referring URL and a hit count. It do
 
 == Screenshots ==
 
-Screenshots will be added in a future release.
+1. The SEO box in the editor: Google preview, focus keyphrase, title, description and a live SEO analysis.
+2. The dashboard with a setup checklist and quick links.
+3. Search appearance settings with title and description templates and smart tags.
+4. An SEO score column in your pages and posts list.
+5. Redirect manager with exact, prefix and regex matching.
+6. 404 monitor showing missing URLs, hits and referrers, with one-click redirects.
+7. XML sitemap settings.
+8. Import tools for Yoast SEO, Rank Math, All in One SEO and SEOPress.
 
 == Changelog ==
+
+= 1.8.1 - 2026-12-21 =
+* Author name updated to Rankify SA. New plugin icon and banners.
 
 = 1.8.0 - 2026-12-21 =
 * New look: a branded header with version badge, pill-style tabs, rounded panes, dashboard stat cards and a setup progress bar. Same features, easier to scan.
@@ -216,6 +226,9 @@ Screenshots will be added in a future release.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.8.1 =
+Branding update only.
 
 = 1.8.0 =
 Visual refresh of the admin screens. No settings change.

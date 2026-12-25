@@ -393,7 +393,7 @@ class ULTSEO_Admin {
 				__( 'WebQuick SEO version %1$s (database %2$s) — built by %3$s.', 'webquick-seo' ),
 				esc_html( ULTSEO_VERSION ),
 				esc_html( (string) get_option( 'ultseo_db_version', '0' ) ),
-				'<a href="https://rankify.co.za/webquick-seo-plugin" target="_blank" rel="noopener">Rankify Pty Ltd</a>'
+				'<a href="https://rankify.co.za/webquick-seo-plugin" target="_blank" rel="noopener">Rankify SA</a>'
 			),
 			array(
 				'a' => array(
